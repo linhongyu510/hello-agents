@@ -489,12 +489,12 @@ class QdrantVectorStore:
         """
         try:
             collection_info = self.client.get_collection(self.collection_name)
-            
+            points_count = collection_info.points_count
             info = {
                 "name": self.collection_name,
-                "vectors_count": collection_info.vectors_count,
+                "vectors_count": points_count,
                 "indexed_vectors_count": collection_info.indexed_vectors_count,
-                "points_count": collection_info.points_count,
+                "points_count": points_count,
                 "segments_count": collection_info.segments_count,
                 "config": {
                     "vector_size": self.vector_size,
